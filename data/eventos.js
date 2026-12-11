@@ -19,7 +19,7 @@ window.CAN10.eventos = [
   {
     fecha: "2026-10-25",
     titulo: { es: "Festival 25 de octubre", ca: "Festival 25 d'octubre" },
-    descripcion: { es: "Presentado por Nuri Hurtado y Antonio Baya.", ca: "Presentat per Nuri Hurtado i Antonio Baya." },
+    descripcion: { es: "Presentado por Nuri Hurtado y Antonio Raya.", ca: "Presentat per Nuri Hurtado i Antonio Raya." },
     lugar: "Centro Cívico Can Deu",
     horario: "17:00 – 20:00",
     gratis: true,
