@@ -11,6 +11,11 @@
   var parrilla = D.parrilla || [];
   var eventos = D.eventos || [];
   var patrocinadores = D.patrocinadores || [];
+  var equipo = D.equipo || [];
+  var PALETA = [["#FF6A2B", "#15131A"], ["#2B3BFF", "#FFFFFF"], ["#FFD23F", "#15131A"], ["#15131A", "#F6F1E9"], ["#E1251B", "#FFFFFF"]];
+  programas.forEach(function (p, i) {
+    if (!p.color) { p.color = PALETA[i % PALETA.length][0]; p.color_texto = PALETA[i % PALETA.length][1]; }
+  });
   var banners = D.banners || {};
   var TEXTOS = D.textos || {};
 
@@ -75,7 +80,22 @@
     var s = parrilla.filter(function (x) { return x.programa === id; })
       .sort(function (a, b) { return a.dia - b.dia || minutos(a.inicio) - minutos(b.inicio); });
     if (!s.length) return t("por_confirmar");
-    return s.map(function (x) { return dias[x.dia - 1] + " " + x.inicio + "–" + x.fin; }).join(" · ");
+    var grupos = [], idx = {};
+    s.forEach(function (x) {
+      var k = x.inicio + "–" + x.fin;
+      if (idx[k] === undefined) { idx[k] = grupos.length; grupos.push({ franja: k, dias: [] }); }
+      grupos[idx[k]].dias.push(x.dia);
+    });
+    return grupos.map(function (g) { return textoDias(g.dias) + " " + g.franja; }).join(" · ");
+  }
+
+  function textoDias(ds) {
+    var dias = t("dias");
+    var seguidos = ds.every(function (d, i) { return i === 0 || d === ds[i - 1] + 1; });
+    if (ds.length >= 3 && seguidos) return dias[ds[0] - 1] + " " + t("a_dia") + " " + dias[ds[ds.length - 1] - 1].toLowerCase();
+    var nombres = ds.map(function (d, i) { return i === 0 ? dias[d - 1] : dias[d - 1].toLowerCase(); });
+    if (nombres.length === 1) return nombres[0];
+    return nombres.slice(0, -1).join(", ") + " " + t("y") + " " + nombres[nombres.length - 1];
   }
 
   // Qué suena ahora y qué viene después
@@ -168,12 +188,25 @@
       '<p class="card-meta">' + esc(horarioPrograma(p.id)) + "</p>";
     if (detalle) {
       if (pr) body += '<p class="card-meta">' + t("presenta") + ": <strong>" + esc(pr) + "</strong></p>";
-      body += "<p>" + esc(tr(p.descripcion)) + "</p>";
+      if (tr(p.descripcion)) body += "<p>" + esc(tr(p.descripcion)) + "</p>";
     }
     if (p.patrocinador) body += '<p class="card-sponsor">' + t("patrocinado_por") + " <strong>" + esc(p.patrocinador) + "</strong></p>";
     var tag = detalle ? "article" : "a";
     var attrs = detalle ? ' id="prog-' + esc(p.id) + '"' : ' href="#/programas/' + esc(p.id) + '"';
     return "<" + tag + ' class="card"' + attrs + '><div class="card-art" style="background:' + esc(p.color || "#15131A") + ";color:" + esc(p.color_texto || "#FFFFFF") + '"' + (p.imagen ? "" : ' aria-hidden="true"') + ">" + art + '</div><div class="card-body">' + body + "</div></" + tag + ">";
+  }
+
+  function equipoHTML(m) {
+    var foto = m.foto
+      ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy">'
+      : '<span aria-hidden="true">' + esc(m.nombre.split(" ").map(function (w) { return w.charAt(0); }).join("").slice(0, 2)) + "</span>";
+    var progs = (m.programas || []).map(function (id) {
+      var p = programa(id);
+      return p ? '<li><a href="#/programas/' + esc(id) + '">' + esc(p.nombre) + '</a><span class="card-meta"> · ' + esc(horarioPrograma(id)) + "</span></li>" : "";
+    }).join("");
+    return '<article class="card team-card"><div class="team-photo">' + foto + '</div><div class="card-body"><h3>' + esc(m.nombre) + "</h3>" +
+      (tr(m.cargo) ? '<p class="card-meta">' + esc(tr(m.cargo)) + "</p>" : "") +
+      (progs ? '<ul class="team-progs">' + progs + "</ul>" : "") + "</div></article>";
   }
 
   function eventosOrdenados() {
@@ -220,7 +253,7 @@
   function paginaInicio() {
     var ev = eventosOrdenados();
     var lista = ev.prox.length ? ev.prox.slice(0, 3) : ev.pas.slice(0, 3);
-    var progs = programas.slice(0, 4);
+    var destacados = equipo.filter(function (m) { return m.portada; }).slice(0, 4);
 
     return '' +
       '<section class="wrap hero">' +
@@ -242,8 +275,8 @@
         '<p style="margin-top:24px"><a href="#/programacion">' + t("ver_semana") + "</a></p>" +
       "</div></section>" +
 
-      '<section class="section wrap"><div class="section-head"><h2 class="h-section">' + t("programas_portada") + '</h2><a href="#/programas">' + t("menu_programas") + " →</a></div>" +
-        '<div class="cards">' + progs.map(function (p) { return programCardHTML(p, false); }).join("") + "</div></section>" +
+      (destacados.length ? '<section class="section wrap"><div class="section-head"><h2 class="h-section">' + t("equipo_titulo") + '</h2><a href="#/programas">' + t("programas_titulo") + " →</a></div>" +
+        '<div class="cards">' + destacados.map(equipoHTML).join("") + "</div></section>" : "") +
 
       '<section class="section section-dark"><div class="wrap">' +
         '<div class="section-head"><div><p class="kicker">' + t("festivales_lugar") + '</p><h2 class="h-section">' + t("festivales_titulo") + '</h2></div><a href="#/festivales">' + t("ver_todos") + "</a></div>" +
@@ -272,7 +305,8 @@
 
   function paginaProgramas() {
     return '<section class="wrap page-title"><h1>' + t("programas_titulo") + "</h1></section>" +
-      '<section class="section wrap"><div class="prog-detail">' + programas.map(function (p) { return programCardHTML(p, true); }).join("") + "</div></section>";
+      (equipo.length ? '<section class="section wrap" style="padding-bottom:24px"><h2 class="h-sub">' + t("equipo_titulo") + '</h2><div class="cards">' + equipo.map(equipoHTML).join("") + "</div></section>" : "") +
+      '<section class="section wrap"><h2 class="h-sub">' + t("menu_programas") + '</h2><div class="prog-detail">' + programas.filter(function (p) { return p.listar !== false; }).map(function (p) { return programCardHTML(p, true); }).join("") + "</div></section>";
   }
 
   function paginaFestivales() {

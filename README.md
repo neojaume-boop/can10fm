@@ -16,12 +16,13 @@ Todo el contenido está en la carpeta `data/`. Cada archivo explica arriba cómo
 | `data/config.js` | Señal en directo (stream), teléfono, email, redes, idioma por defecto |
 | `data/programas.js` | Programas: nombre, presentadores, descripción, color, patrocinador |
 | `data/parrilla.js` | Horarios de cada programa (la web calcula sola qué suena ahora) |
+| `data/equipo.js` | Locutores y equipo, con foto y programas |
 | `data/eventos.js` | Festivales y eventos, con su cartel |
 | `data/patrocinadores.js` | Patrocinadores principales y colaboradores, con su logo |
 | `data/banners.js` | Los tres espacios de publicidad |
 | `js/i18n.js` | Todos los textos fijos de la web en castellano y catalán, y el aviso legal |
 
-Las imágenes van en `img/carteles/`, `img/patrocinadores/` e `img/banners/`.
+Las imágenes van en `img/locutores/`, `img/carteles/`, `img/patrocinadores/` e `img/banners/`.
 
 Cuidado al editar: respeta las comillas, las comas y las llaves. Si después de un cambio la web sale en blanco, casi siempre falta o sobra una coma.
 
@@ -47,8 +48,10 @@ Ojo: si el dominio tiene correo (por ejemplo info@candeufm.com), no toques los r
 
 - [x] Enlace de la señal en directo (Solumedia), ya configurado.
 - [ ] Logo original en buena calidad.
-- [ ] Parrilla completa (`data/parrilla.js`).
-- [ ] Presentadores y descripciones de los programas. Las líneas marcadas `[VERIFICAR]` o `[PENDIENTE]` son datos sin confirmar.
+- [x] Parrilla completa, tomada de la web antigua.
+- [ ] Descripciones de los programas (opcionales) y fotos de los locutores en mejor calidad.
+- [ ] Sábado de 00:00 a 12:00: la parrilla antigua no dice qué suena.
+- [ ] Juanjo Colmena, sábado a las 15:00: la parrilla dice «Play Fórmula» y su ficha, «Lo más bailado». Confirmar cuál es.
 - [ ] Carteles de los festivales.
 - [ ] Logos y webs de los patrocinadores, y quiénes son principales.
 - [ ] Datos del titular en el aviso legal (`legal_html` en `js/i18n.js`).

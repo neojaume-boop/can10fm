@@ -50,6 +50,9 @@ window.CAN10.textos = {
     por_confirmar: "Horario por confirmar",
 
     programas_titulo: "Programas y locutores",
+    equipo_titulo: "Nuestros locutores",
+    a_dia: "a",
+    y: "y",
     programas_portada: "Nuestros programas",
     patrocinado_por: "Patrocinado por",
     presenta: "Presenta",
@@ -151,6 +154,9 @@ window.CAN10.textos = {
     por_confirmar: "Horari per confirmar",
 
     programas_titulo: "Programes i locutors",
+    equipo_titulo: "Els nostres locutors",
+    a_dia: "a",
+    y: "i",
     programas_portada: "Els nostres programes",
     patrocinado_por: "Patrocinat per",
     presenta: "Presenta",
