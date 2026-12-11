@@ -26,6 +26,10 @@ Las imágenes van en `img/locutores/`, `img/carteles/`, `img/patrocinadores/` e 
 
 Cuidado al editar: respeta las comillas, las comas y las llaves. Si después de un cambio la web sale en blanco, casi siempre falta o sobra una coma.
 
+## Si un cambio no aparece
+
+El navegador guarda la web unos minutos. Pulsa Ctrl + F5 para recargarla. Si cambias el diseño o los datos y quieres que todos lo vean al momento, sube en uno el número `?v=` de las líneas `<script>` y `<link>` de `index.html` (por ejemplo, de `?v=3` a `?v=4`).
+
 ## Publicar en GitHub Pages
 
 1. Crea un repositorio en GitHub (por ejemplo `can10fm-web`) y sube todo el contenido de esta carpeta, incluido el archivo `.nojekyll`.
