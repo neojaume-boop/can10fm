@@ -8,7 +8,7 @@ window.CAN10 = window.CAN10 || {};
 window.CAN10.config = {
   // Enlace de la señal en directo (stream). Debe empezar por https://
   // Ejemplo: "https://servidor.ejemplo.com:8000/stream"
-  stream_url: "",
+  stream_url: "https://radios.solumedia.com:6716/stream",   // Solumedia, MP3 128 kbps
 
   frecuencia: "96.7 FM",
   telefono_directo: "931 915 808",

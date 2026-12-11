@@ -45,7 +45,7 @@ Ojo: si el dominio tiene correo (por ejemplo info@candeufm.com), no toques los r
 
 ## Pendiente antes de publicar
 
-- [ ] **Enlace de la señal en directo** (`stream_url` en `data/config.js`). Tiene que ir con `https://`.
+- [x] Enlace de la señal en directo (Solumedia), ya configurado.
 - [ ] Logo original en buena calidad.
 - [ ] Parrilla completa (`data/parrilla.js`).
 - [ ] Presentadores y descripciones de los programas. Las líneas marcadas `[VERIFICAR]` o `[PENDIENTE]` son datos sin confirmar.
